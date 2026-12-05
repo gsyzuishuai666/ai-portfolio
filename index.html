@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>浪尖 gsy · Python 全栈 / 数据采集 / AI Agent 作品集</title>
+<meta name="description" content="独立开发者浪尖 gsy 的作品集：数据采集与定时监控、Web 应用、AI Agent、桌面工具与自动化部署。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3Eg%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0d1720;
+  --ink-2:#1b2733;
+  --paper:#f6f4ee;
+  --paper-2:#efece3;
+  --card:#ffffff;
+  --line:#ded8ca;
+  --line-2:#e9e4d9;
+  --muted:#5d6a75;
+  --muted-2:#7b8792;
+  --accent:#0f766e;
+  --accent-2:#14b8a6;
+  --accent-soft:#e3f3ef;
+  --amber:#b7791f;
+  --amber-soft:#fbf1dd;
+  --dark:#0a1118;
+  --dark-2:#101c25;
+  --radius:20px;
+  --shadow:0 18px 50px rgba(17,32,44,.10);
+  --mono:"Cascadia Code","Consolas","SFMono-Regular",Menlo,monospace;
+  --sans:"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:rgba(15,118,110,.18)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono)}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:50;height:70px;
+  background:rgba(246,244,238,.82);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:.25s;
+}
+.nav.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 30px rgba(17,32,44,.05)}
+.nav-in{max-width:1180px;margin:0 auto;padding:0 28px;height:70px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#0f766e,#115e59);color:#fff;
+  font-family:var(--mono);font-weight:700;font-size:18px;
+  box-shadow:0 6px 16px rgba(15,118,110,.25);
+}
+.brand small{display:block;font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;line-height:1.2}
+.nav-links{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav-links a{
+  padding:8px 13px;border-radius:9px;font-size:13.5px;color:var(--muted);transition:.2s;
+}
+.nav-links a:hover{background:rgba(15,118,110,.08);color:var(--accent)}
+.nav-cta{
+  margin-left:8px;padding:9px 16px !important;border-radius:10px !important;
+  background:var(--ink) !important;color:#fff !important;font-weight:600;
+  box-shadow:0 8px 20px rgba(13,23,32,.18);
+}
+.nav-cta:hover{background:var(--accent) !important;color:#fff !important}
+.nav-toggle{display:none;margin-left:auto;width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer}
+.nav-toggle span{display:block;width:16px;height:2px;background:var(--ink);margin:3px auto;transition:.2s}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 520px at 82% 8%, rgba(20,184,166,.16), transparent 60%),
+    radial-gradient(760px 460px at 8% 92%, rgba(183,121,31,.11), transparent 60%),
+    linear-gradient(160deg,#081017 0%,#0b1620 52%,#0b141b 100%);
+  color:#eef3f5;
+  padding:150px 0 92px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),transparent 82%);
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),transparent 82%);
+}
+.hero::after{
+  content:"";position:absolute;left:50%;top:-180px;width:900px;height:420px;
+  transform:translateX(-50%);background:radial-gradient(closest-side,rgba(20,184,166,.20),transparent);
+  filter:blur(30px);pointer-events:none;
+}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:66px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;color:#8fd3c9;
+  text-transform:uppercase;margin-bottom:22px;
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 4px rgba(20,184,166,.15);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(20,184,166,.12)}50%{box-shadow:0 0 0 9px rgba(20,184,166,.04)}}
+.hero h1{
+  font-size:clamp(40px,5.1vw,62px);line-height:1.08;letter-spacing:-.035em;
+  font-weight:800;margin-bottom:24px;
+}
+.hero h1 .hl{
+  color:#7dd3c7;
+  background:linear-gradient(transparent 62%,rgba(20,184,166,.22) 62%);
+}
+.hero-lead{font-size:16.5px;line-height:1.8;color:#b7c4cc;max-width:560px;margin-bottom:30px}
+.hero-lead strong{color:#eef3f5;font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:42px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:12px 20px;border-radius:11px;font-size:14px;font-weight:600;
+  border:1px solid transparent;transition:.22s;cursor:pointer;
+}
+.btn-primary{background:var(--accent-2);color:#062622;box-shadow:0 10px 28px rgba(20,184,166,.22)}
+.btn-primary:hover{background:#2dd4bf;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.18);color:#dce7ea;background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.07)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
+.stat{padding-right:16px;border-right:1px solid rgba(255,255,255,.10)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em;color:#fff;line-height:1.2}
+.stat b em{font-style:normal;color:#e8bd73;font-size:15px;margin-left:2px}
+.stat span{display:block;font-size:11.5px;color:#8fa0aa;margin-top:4px}
+
+/* hero console */
+.console{
+  position:relative;border-radius:22px;padding:1px;
+  background:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 42%,rgba(20,184,166,.24));
+  box-shadow:0 30px 80px rgba(0,0,0,.35);
+}
+.console-in{
+  border-radius:21px;background:rgba(9,17,24,.92);overflow:hidden;
+  backdrop-filter:blur(8px);
+}
+.console-head{
+  display:flex;align-items:center;gap:9px;padding:14px 18px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  font-family:var(--mono);font-size:11.5px;color:#93a6b1;
+}
+.console-head .dots{display:flex;gap:5px;margin-right:4px}
+.console-head .dots i{width:8px;height:8px;border-radius:50%;background:#2a3a44}
+.console-head .dots i:first-child{background:#e06c5a}
+.console-head .dots i:nth-child(2){background:#d8a640}
+.console-head .dots i:nth-child(3){background:#3fae7a}
+.live{
+  margin-left:auto;display:inline-flex;align-items:center;gap:6px;
+  font-size:10px;letter-spacing:.12em;color:#7fe3d4;
+  border:1px solid rgba(20,184,166,.35);background:rgba(20,184,166,.08);
+  padding:3px 8px;border-radius:20px;
+}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--accent-2);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.flow{list-style:none;padding:16px 18px 10px;position:relative}
+.flow::before{content:"";position:absolute;left:31px;top:36px;bottom:34px;width:1px;background:linear-gradient(rgba(20,184,166,.45),rgba(255,255,255,.08))}
+.flow li{
+  display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:11px;
+  padding:7px 0;font-size:12.5px;color:#c4d0d7;position:relative;
+}
+.flow .no{
+  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  font-family:var(--mono);font-size:10.5px;color:#8fa4ae;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+}
+.flow li.done .no{color:#7fe3d4;border-color:rgba(20,184,166,.35);background:rgba(20,184,166,.08)}
+.flow li.run .no{color:#0a1118;background:var(--accent-2);border-color:var(--accent-2)}
+.flow .st{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:#5f7480;text-transform:uppercase}
+.flow li.done .st{color:#5fbfae}
+.flow li.run .st{color:#7fe3d4}
+.term{
+  margin:8px 14px 14px;padding:15px 16px;border-radius:13px;
+  background:#050b10;border:1px solid rgba(255,255,255,.07);
+  font-family:var(--mono);font-size:11.5px;line-height:1.9;color:#8fa3ad;
+  overflow:hidden;
+}
+.term .p{color:#e8bd73}
+.term .ok{color:#5fbfae}
+.term .dim{color:#5f7480}
+.cursor{display:inline-block;color:#7fe3d4;animation:blink 1.1s steps(1) infinite}
+.console-tag{
+  position:absolute;right:-14px;bottom:-14px;
+  background:#f6f4ee;color:#0d1720;font-size:11px;font-weight:600;
+  padding:8px 13px;border-radius:11px;box-shadow:0 12px 30px rgba(0,0,0,.28);
+  display:flex;align-items:center;gap:7px;
+}
+.console-tag i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+/* ---------- sections ---------- */
+section{padding:96px 0}
+.sec-head{display:grid;grid-template-columns:112px 1fr;gap:30px;align-items:start;margin-bottom:46px}
+.kicker{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;color:var(--accent);
+  text-transform:uppercase;padding-top:12px;
+}
+.kicker b{display:block;font-size:23px;letter-spacing:-.02em;color:var(--line);line-height:1;margin-bottom:8px;font-weight:700}
+.sec-head h2{font-size:clamp(30px,3.6vw,42px);line-height:1.15;letter-spacing:-.03em;margin-bottom:12px}
+.sec-head p{color:var(--muted);font-size:15px;max-width:720px}
+.sec-head p strong{color:var(--ink);font-weight:600}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.service{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 22px;transition:.25s;position:relative;overflow:hidden;
+}
+.service::after{
+  content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  transform:scaleX(0);transform-origin:left;transition:.3s;
+}
+.service:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c9d6d3}
+.service:hover::after{transform:scaleX(1)}
+.service .ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);margin-bottom:18px;
+}
+.service .ico svg{width:21px;height:21px}
+.service h3{font-size:16.5px;letter-spacing:-.01em;margin-bottom:8px}
+.service p{font-size:13px;color:var(--muted);line-height:1.75;min-height:68px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{
+  font-size:10.5px;padding:3px 8px;border-radius:6px;
+  background:var(--paper-2);color:#5f6b75;border:1px solid var(--line-2);
+}
+
+/* cases */
+.cases{display:flex;flex-direction:column;gap:74px}
+.case{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.case>*{min-width:0}
+.case.flip .case-media{order:-1}
+.case-copy .cat{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--accent);
+  text-transform:uppercase;margin-bottom:14px;
+}
+.case-copy .cat::before{content:"";width:22px;height:1px;background:var(--accent)}
+.case-copy h3{font-size:clamp(24px,2.6vw,31px);letter-spacing:-.025em;line-height:1.2;margin-bottom:12px}
+.case-copy .desc{color:var(--muted);font-size:14.5px;line-height:1.8;margin-bottom:20px}
+.case-points{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:20px}
+.case-points li{position:relative;padding-left:24px;font-size:13.5px;color:#33414c;line-height:1.7}
+.case-points li::before{
+  content:"✓";position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;
+  display:grid;place-items:center;font-size:10px;font-weight:700;
+  background:var(--accent-soft);color:var(--accent);
+}
+.case-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:22px}
+.case-meta span{font-size:11.5px;color:var(--muted)}
+.case-meta b{font-family:var(--mono);color:var(--ink);font-size:12.5px;margin-right:3px}
+.case-link{
+  display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;
+  color:var(--accent);border-bottom:1px solid rgba(15,118,110,.35);padding-bottom:2px;
+  transition:.2s;
+}
+.case-link:hover{color:#0b5f59;border-color:#0b5f59;gap:11px}
+.case-media{position:relative}
+.shot{
+  border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  background:#0b1117;box-shadow:0 22px 60px rgba(17,32,44,.14);
+  transition:.35s;
+}
+.shot:hover{transform:translateY(-4px);box-shadow:0 30px 80px rgba(17,32,44,.20)}
+.shot img{width:100%;height:auto;display:block}
+.shot.contain{background:#0a0f14}
+.shot.contain img{object-fit:contain}
+.media-note{
+  margin-top:10px;font-size:11px;color:var(--muted-2);text-align:center;
+}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gallery .shot{border-radius:14px}
+.gallery .shot img{width:100%}
+
+/* terminal visual */
+.data-term{
+  border-radius:18px;overflow:hidden;border:1px solid #1e303c;
+  background:#070d12;box-shadow:0 22px 60px rgba(17,32,44,.20);
+}
+.data-term .bar{
+  display:flex;align-items:center;gap:6px;padding:11px 15px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  font-family:var(--mono);font-size:10.5px;color:#6e8590;
+}
+.data-term .bar i{width:8px;height:8px;border-radius:50%;background:#24343f}
+.data-term .bar i:first-child{background:#e06c5a}
+.data-term .bar i:nth-child(2){background:#d8a640}
+.data-term .bar i:nth-child(3){background:#3fae7a}
+.data-term .bar span{margin-left:auto}
+.data-term pre{
+  padding:17px 18px;font-family:var(--mono);font-size:11.5px;line-height:1.95;
+  color:#93a8b2;white-space:pre-wrap;word-break:break-word;
+}
+.data-term .p{color:#e8bd73}
+.data-term .ok{color:#5fbfae}
+.data-term .dim{color:#5b707b}
+.data-term .hi{color:#7fe3d4}
+.data-term .footer{
+  margin:0 18px 16px;padding:10px 12px;border-radius:10px;
+  background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.18);
+  font-family:var(--mono);font-size:10.5px;color:#7fe3d4;display:flex;gap:16px;flex-wrap:wrap;
+}
+
+/* engineering strip */
+.eng{padding:80px 0 0}
+.eng-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.eng-card{
+  background:linear-gradient(160deg,#0d1820,#0b141b);color:#dbe6ea;
+  border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:24px;
+}
+.eng-card .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#6f8a96;text-transform:uppercase;margin-bottom:12px}
+.eng-card h4{font-size:15.5px;margin-bottom:8px;color:#fff}
+.eng-card p{font-size:12.5px;line-height:1.75;color:#9fb0b9}
+.eng-card .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.eng-card .chips span{font-size:10px;padding:2px 7px;border-radius:5px;background:rgba(255,255,255,.06);color:#a9bcc5;border:1px solid rgba(255,255,255,.08)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.about-lead{font-size:19px;line-height:1.7;letter-spacing:-.01em;margin-bottom:18px}
+.about-lead strong{color:var(--accent)}
+.about-copy p{color:var(--muted);font-size:14px;line-height:1.85;margin-bottom:14px}
+.principles{display:flex;flex-direction:column;gap:12px}
+.principle{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;
+}
+.principle .n{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);font-family:var(--mono);font-size:11px;font-weight:700;
+}
+.principle h4{font-size:14px;margin-bottom:3px}
+.principle p{font-size:12.5px;color:var(--muted);line-height:1.7}
+.ai-note{
+  margin-top:18px;padding:18px 20px;border-radius:14px;
+  background:linear-gradient(135deg,#0d1820,#101f29);color:#c9d8de;
+}
+.ai-note b{display:block;color:#7fe3d4;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;margin-bottom:8px}
+.ai-note p{font-size:12.5px;line-height:1.8;color:#a8bac3}
+
+/* contact */
+.contact{
+  background:
+    radial-gradient(700px 400px at 80% 0%,rgba(20,184,166,.14),transparent 60%),
+    linear-gradient(160deg,#081017,#0c1821);
+  color:#eef3f5;
+}
+.contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.contact h2{font-size:clamp(32px,4vw,46px);line-height:1.15;letter-spacing:-.03em;margin-bottom:16px}
+.contact h2 em{font-style:normal;color:#7dd3c7}
+.contact p{color:#a9b9c2;font-size:14.5px;line-height:1.85;max-width:520px}
+.contact-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);
+  border-radius:var(--radius);padding:26px;backdrop-filter:blur(8px);
+}
+.contact-row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px;
+}
+.contact-row:last-child{border-bottom:0}
+.contact-row span{color:#8fa3ad;font-size:12px}
+.contact-row b{font-weight:600;color:#eef3f5}
+.contact-row a{color:#7fe3d4;border-bottom:1px dashed rgba(127,227,212,.4)}
+.contact-row a:hover{color:#fff;border-color:#fff}
+.contact-cta{
+  display:inline-flex;align-items:center;gap:9px;margin-top:24px;
+  padding:12px 20px;border-radius:11px;background:var(--accent-2);color:#062622;
+  font-size:13.5px;font-weight:700;transition:.2s;
+}
+.contact-cta:hover{background:#2dd4bf;transform:translateY(-2px)}
+
+/* footer */
+footer{background:#050b10;color:#6e818b;padding:30px 0;font-size:11.5px}
+.foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot-in .fine{max-width:720px;line-height:1.8}
+.foot-in a{color:#9db1ba}
+.foot-in a:hover{color:#7fe3d4}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.06s}
+.reveal.d2{transition-delay:.12s}
+.reveal.d3{transition-delay:.18s}
+
+/* focus */
+a:focus-visible,button:focus-visible{outline:3px solid rgba(20,184,166,.5);outline-offset:3px;border-radius:6px}
+
+/* responsive */
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero{padding-top:132px}
+  .console{max-width:620px}
+  .services{grid-template-columns:repeat(2,1fr)}
+  .case{grid-template-columns:1fr;gap:30px}
+  .case.flip .case-media{order:0}
+  .case-media{max-width:720px}
+  .eng-grid{grid-template-columns:1fr;gap:12px}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
+  .nav-links a:not(.nav-cta){display:none}
+  .nav-links{margin-left:auto}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .nav-in{padding:0 18px}
+  section{padding:72px 0}
+  .hero{padding:118px 0 72px}
+  .hero h1{font-size:38px}
+  .hero-stats{grid-template-columns:repeat(2,1fr);row-gap:18px}
+  .stat:nth-child(2){border-right:0}
+  .stat{padding-right:10px}
+  .services{grid-template-columns:1fr}
+  .service p{min-height:0}
+  .sec-head{grid-template-columns:1fr;gap:8px;margin-bottom:30px}
+  .kicker{padding-top:0}
+  .kicker b{display:inline;font-size:14px;margin-right:8px}
+  .cases{gap:52px}
+  .gallery{grid-template-columns:1fr}
+  .foot-in{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:370px){
+  .hero h1{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto !important;animation:none !important;transition:none !important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-mark">g</span>
+      <span>浪尖 gsy<small>Python · Data · AI</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#services">服务</a>
+      <a href="#work">案例</a>
+      <a href="#about">关于</a>
+      <a class="nav-cta" href="#contact">联系合作</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow"><i></i> Python Full-stack · Data · AI Agent</p>
+      <h1 id="hero-title">把想法做成<br><span class="hl">能跑、能交付</span>的产品</h1>
+      <p class="hero-lead">
+        我是浪尖 gsy，独立开发者。专注 <strong>Python 数据采集、Web 应用与 AI Agent</strong>——
+        从接口分析、自动化调度，到前端界面、部署运维，一个人把项目送到用户手里。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">查看精选案例 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#contact">聊聊你的需求</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>9<em>个</em></b><span>完整实践项目</span></div>
+        <div class="stat"><b>1.4<em>万+</em></b><span>行自写代码</span></div>
+        <div class="stat"><b>3<em>条</em></b><span>每日自动化任务</span></div>
+        <div class="stat"><b>5,571<em>只</em></b><span>股票数据管线</span></div>
+      </div>
+    </div>
+
+    <div class="console reveal">
+      <div class="console-in">
+        <div class="console-head">
+          <span class="dots"><i></i><i></i><i></i></span>
+          agent.run() · 六节点闭环
+          <span class="live"><i></i>LIVE</span>
+        </div>
+        <ol class="flow">
+          <li class="done"><span class="no">01</span><span>意图识别</span><span class="st">done</span></li>
+          <li class="done"><span class="no">02</span><span>问题增强</span><span class="st">done</span></li>
+          <li class="done"><span class="no">03</span><span>写计划</span><span class="st">done</span></li>
+          <li class="run"><span class="no">04</span><span>工具执行</span><span class="st">running</span></li>
+          <li><span class="no">05</span><span>结果检查</span><span class="st">queued</span></li>
+          <li><span class="no">06</span><span>生成总结</span><span class="st">queued</span></li>
+        </ol>
+        <div class="term" aria-label="运行日志示意">
+          <div><span class="p">$</span> python daily_report.py</div>
+          <div><span class="ok">✓</span> 07:30 &nbsp;PPE 文献爬虫 · 6/6 成功</div>
+          <div><span class="ok">✓</span> 20:00 &nbsp;A股资金流采集 · 已归档</div>
+          <div><span class="dim">→</span> reports/2026-12-05.md</div>
+          <div><span class="cursor">▍</span></div>
+        </div>
+      </div>
+      <div class="console-tag"><i></i>音频不上传 · Key 本地加密</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker"><b>01</b>Services</div>
+      <div>
+        <h2>我能帮你做什么</h2>
+        <p>不做“什么都能做”的报价。以下四类是已经反复交付、能给出明确质量边界的方向。</p>
+      </div>
+    </div>
+
+    <div class="services">
+      <article class="service reveal">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/></svg>
+        </div>
+        <h3>数据采集与监控</h3>
+        <p>静态 / 动态页面采集、多源冗余、限流处理、清洗入库、定时增量与失败补采。</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Playwright</span><span class="tag">CSV / JSON</span></div>
+      </article>
+
+      <article class="service reveal d1">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h8"/></svg>
+        </div>
+        <h3>Web 应用与内网工具</h3>
+        <p>单页 / 多页站点、REST 接口、局域网应用、轻量后台、微信通知集成。</p>
+        <div class="tags"><span class="tag">HTML / JS</span><span class="tag">REST</span><span class="tag">SQLite</span></div>
+      </article>
+
+      <article class="service reveal d2">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg>
+        </div>
+        <h3>AI Agent 与大模型</h3>
+        <p>多模型接入、流式输出、工具调用、流程编排、返工校验；RAG 知识库可评估。</p>
+        <div class="tags"><span class="tag">LLM API</span><span class="tag">Agent</span><span class="tag">本地 ASR</span></div>
+      </article>
+
+      <article class="service reveal d3">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M2 12h3M19 12h3"/><rect x="7" y="12" width="10" height="7" rx="2"/></svg>
+        </div>
+        <h3>自动化与部署</h3>
+        <p>Windows 计划任务、开机自启、日志与补采、GitHub Pages、自托管部署与排障。</p>
+        <div class="tags"><span class="tag">Windows</span><span class="tag">CI / CD</span><span class="tag">自托管</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASES ================= -->
+<section id="work" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker"><b>02</b>Selected Work</div>
+      <div>
+        <h2>精选案例</h2>
+        <p>每个案例都给出<strong>可核对的规模与结果</strong>，而不只是一张截图。部分项目可直接在线访问。</p>
+      </div>
+    </div>
+
+    <div class="cases">
+
+      <!-- 1 PPE -->
+      <article class="case reveal">
+        <div class="case-copy">
+          <p class="cat">Case 01 · Web / Data</p>
+          <h3>PPE 专业文献查询平台</h3>
+          <p class="desc">
+            政治学、经济学、哲学三学科文献聚合。单文件前端直接打开即用，国内权威数据每天 07:30 自动抓取、提交并发布到 GitHub Pages。
+          </p>
+          <ul class="case-points">
+            <li>聚合 OpenAlex、Crossref、DOAJ、NSSD 四个合规数据源</li>
+            <li>推荐指数按引用速度、期刊权威、时效综合评分，支持多维筛选</li>
+            <li>爬虫 → Git 提交 → Pages 自动重建的全自动更新链路</li>
+          </ul>
+          <div class="case-meta">
+            <span><b>260</b>行爬虫</span>
+            <span><b>1,260</b>行前端</span>
+            <span><b>35</b>次提交</span>
+            <span><b>每日</b>自动更新</span>
+          </div>
+          <a class="case-link" href="https://gsyzuishuai666.github.io/ppe-literature/" target="_blank" rel="noopener">在线访问 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="case-media">
+          <div class="shot"><img src="assets/ppe-site.png" alt="PPE 专业文献查询平台首页截图" loading="lazy"></div>
+          <p class="media-note">线上首页 · 2026-12 截图</p>
+        </div>
+      </article>
+
+      <!-- 2 A-share -->
+      <article class="case flip reveal">
+        <div class="case-copy">
+          <p class="cat">Case 02 · Data Pipeline</p>
+          <h3>全市场 A 股数据管线</h3>
+          <p class="desc">
+            从 5,571 只股票抓取快照与 150 日复权 K 线，完成行业分类、基准构建、打分筛选与报告生成。东方财富接口被限流后，切换到腾讯与新浪双源，批量抓取稳定完成。
+          </p>
+          <ul class="case-points">
+            <li>12 线程抓取 5,571 只 × 150 日 K 线，约 120 秒、0 失败</li>
+            <li>按数据时间戳去重、交易日校验、盘中成交量折算</li>
+            <li>评分模型 v2：主跌段相对强度 + 反转段相对强度 + 量价确认</li>
+          </ul>
+          <div class="case-meta">
+            <span><b>5,571</b>只股票</span>
+            <span><b>780,000</b>行 K 线</span>
+            <span><b>120</b>秒</span>
+            <span><b>0</b>失败</span>
+          </div>
+        </div>
+        <div class="case-media">
+          <div class="data-term" aria-label="数据管线运行日志示意">
+            <div class="bar"><i></i><i></i><i></i>pipeline · 5 scripts<span>zsh</span></div>
+            <pre><span class="p">$</span> python fetch_market.py
+<span class="dim">→</span> snapshot.csv          <span class="hi">5,571 rows</span>
+<span class="p">$</span> python fetch_sectors.py
+<span class="dim">→</span> industry_map.csv      <span class="hi">49 nodes</span>
+<span class="p">$</span> python build_bench.py
+<span class="dim">→</span> bench.csv
+<span class="p">$</span> python screen2.py
+<span class="dim">→</span> scored_v2.csv
+<span class="dim">→</span> candidates.md
+<span class="ok">✓</span> 150-day K-line · <span class="hi">780,000 rows</span>
+<span class="ok">✓</span> 12 threads · 120s · 0 failures</pre>
+            <div class="footer"><span>多源冗余</span><span>限流冷却</span><span>数据校验</span></div>
+          </div>
+          <p class="media-note">管线运行示意 · 数据来自公开行情接口</p>
+        </div>
+      </article>
+
+      <!-- 3 Screen Tutor -->
+      <article class="case reveal">
+        <div class="case-copy">
+          <p class="cat">Case 03 · Desktop / AI</p>
+          <h3>屏幕助教</h3>
+          <p class="desc">
+            按一次热键，冻结屏幕并框选题目，悬浮窗流式给出完整答案；同一个程序还支持会议系统声音的本地实时转写，音频不上传、不保存。
+          </p>
+          <ul class="case-points">
+            <li>多模型可切换：通义千问 / DeepSeek / 智谱 / 豆包 / Claude / OpenAI 兼容</li>
+            <li>API Key 用 Windows DPAPI 加密；答案窗不进入截图；系统提示防注入</li>
+            <li>WASAPI loopback + sherpa-onnx 960ms 本地中英识别，字幕可选中复制</li>
+          </ul>
+          <div class="case-meta">
+            <span><b>20</b>个模块</span>
+            <span><b>5,636</b>行代码</span>
+            <span><b>960ms</b>本地识别</span>
+            <span><b>0</b>音频上传</span>
+          </div>
+        </div>
+        <div class="case-media">
+          <div class="shot contain"><img src="assets/screen-tutor.png" alt="屏幕助教统一主界面截图" loading="lazy"></div>
+          <p class="media-note">统一主界面 · 截屏答疑 + 会议实时记录</p>
+        </div>
+      </article>
+
+      <!-- 4 Agent -->
+      <article class="case flip reveal">
+        <div class="case-copy">
+          <p class="cat">Case 04 · Agent / LLM</p>
+          <h3>我的 Agent 骨架</h3>
+          <p class="desc">
+            六节点闭环：意图识别 → 问题增强 → 写计划 → 工具执行 → 结果检查 → 生成总结。失败自动返工，支持多轮对话与网页聊天，并每日自动生成文献速报。
+          </p>
+          <ul class="case-points">
+            <li>文献工具覆盖 OpenAlex / Crossref / DOAJ / NSSD，本地库优先、在线兜底</li>
+            <li>工具名白名单 + 最大返工次数，防止模型编造工具或陷入死循环</li>
+            <li>mock 模式无 Key 可跑通全链路；每日 6 组查询自动落盘 Markdown</li>
+          </ul>
+          <div class="case-meta">
+            <span><b>6</b>节点闭环</span>
+            <span><b>14</b>个模块</span>
+            <span><b>2,482</b>行代码</span>
+            <span><b>8</b>份日报</span>
+          </div>
+        </div>
+        <div class="case-media">
+          <div class="shot"><img src="assets/my-agent.png" alt="我的 Agent 网页聊天界面截图" loading="lazy"></div>
+          <p class="media-note">网页聊天 + 可展开的执行过程</p>
+        </div>
+      </article>
+
+      <!-- 5 Plan Reminder -->
+      <article class="case reveal">
+        <div class="case-copy">
+          <p class="cat">Case 05 · Web / Internal Tool</p>
+          <h3>计划提醒 PlanReminder</h3>
+          <p class="desc">
+            局域网计划管理：到期没有更新进度就自动推送微信提醒。零第三方依赖，电脑跑服务，手机与电脑同一 WiFi 即可访问。
+          </p>
+          <ul class="case-points">
+            <li>日 / 周 / 月重复周期，月末边界自动修正</li>
+            <li>勿扰时段 + 23 小时冷却，避免提醒轰炸</li>
+            <li>文件锁 + 原子写，服务与定时任务并发安全</li>
+          </ul>
+          <div class="case-meta">
+            <span><b>0</b>第三方依赖</span>
+            <span><b>3</b>种重复周期</span>
+            <span><b>1,344</b>行代码</span>
+            <span><b>微信</b>推送</span>
+          </div>
+        </div>
+        <div class="case-media">
+          <div class="shot"><img src="assets/plan-reminder.png" alt="计划提醒应用界面截图" loading="lazy"></div>
+          <p class="media-note">局域网访问 · 演示数据截图</p>
+        </div>
+      </article>
+
+      <!-- 6 Tank -->
+      <article class="case flip reveal">
+        <div class="case-copy">
+          <p class="cat">Case 06 · Front-end / Game</p>
+          <h3>坦克大战</h3>
+          <p class="desc">
+            单文件 HTML5 Canvas 复刻经典 Battle City：6 个关卡、5 种敌人 AI、3 种模式、道具与升级技能，浏览器打开即玩，已发布在线试玩。
+          </p>
+          <ul class="case-points">
+            <li>单人闯关 / 双人对战 / 双人合作三种模式</li>
+            <li>5 级坦克成长，Q / E / R 技能与程序化 Web Audio BGM</li>
+            <li>失败重进、自动存档、冒烟测试与同帧死亡/通关边界修复</li>
+          </ul>
+          <div class="case-meta">
+            <span><b>1,629</b>行单文件</span>
+            <span><b>6</b>个关卡</span>
+            <span><b>3</b>种模式</span>
+            <span><b>0</b>外部资源</span>
+          </div>
+          <a class="case-link" href="https://www.axureshow.com/project/8XfG9i5g/" target="_blank" rel="noopener">在线试玩 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="case-media">
+          <div class="gallery">
+            <div class="shot"><img src="assets/tank-title.png" alt="坦克大战标题界面与三种模式" loading="lazy"></div>
+            <div class="shot"><img src="assets/tank-game.png" alt="坦克大战单人闯关画面" loading="lazy"></div>
+          </div>
+          <p class="media-note">标题界面 / 单人闯关 · 浏览器实机截图</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- engineering strip -->
+  <div class="wrap eng">
+    <div class="sec-head reveal" style="margin-bottom:26px">
+      <div class="kicker"><b>+</b>Ops</div>
+      <div>
+        <h2 style="font-size:26px">工程化支撑</h2>
+        <p>除了写业务代码，也负责把项目部署到真实环境，并处理网络、发布与长期运行的杂活。</p>
+      </div>
+    </div>
+    <div class="eng-grid">
+      <div class="eng-card reveal">
+        <div class="k">Self-hosted</div>
+        <h4>Vikunja 自托管</h4>
+        <p>无 Docker 环境下用 Windows 原生二进制 + SQLite 部署，局域网多端访问，配置开机自启与防火墙作用域。</p>
+        <div class="chips"><span>SQLite</span><span>防火墙</span><span>自启</span></div>
+      </div>
+      <div class="eng-card reveal d1">
+        <div class="k">Automated Publish</div>
+        <h4>GitHub Pages 自动发布</h4>
+        <p>计划任务运行数据更新 → 提交 → 推送 → Pages 自动重建；批处理禁止终端交互，避免后台任务挂起。</p>
+        <div class="chips"><span>计划任务</span><span>Git</span><span>Pages</span></div>
+      </div>
+      <div class="eng-card reveal d2">
+        <div class="k">Network / Release</div>
+        <h4>下载与发布链路排障</h4>
+        <p>GitHub Release 被限速时走代理前缀并用官方 SHA256 校验；代理是否可用用真实浏览器渲染判断，避免 curl 假阴性。</p>
+        <div class="chips"><span>gh-proxy</span><span>SHA256</span><span>代理诊断</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker"><b>03</b>About</div>
+      <div>
+        <h2>关于我</h2>
+        <p>独立开发者，长期用 Python 做数据、自动化与 AI 应用。</p>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p class="about-lead">
+          我不是“让 AI 写完就交付”的类型。每个项目都要求自己<strong>能解释、能复现、能修</strong>。
+        </p>
+        <p>
+          过去几个月，我做了每日自动运行的数据管线、公网文献平台、局域网计划提醒、桌面 AI 工具和一个带返工闭环的 Agent 骨架。
+          它们覆盖了从接口分析、数据清洗、前端界面，到部署、自启、日志与发布排障的完整链路。
+        </p>
+        <p>
+          我习惯先跑通最小闭环，再补可靠性与边界；遇到问题先构造最小复现，再定位根因。
+          对我而言，交付不是“代码发给你”，而是“你那边能跑起来，出了问题我能修”。
+        </p>
+        <div class="ai-note">
+          <b>HOW I USE AI</b>
+          <p>
+            我用 AI 加速编码与查资料，但需求拆解、方案选择、问题定位、结果验证和交付运维由我负责。
+            关键代码我会逐段确认，接口与配置以官方文档为准，AI 说“修好了”不算数——跑用例、看日志、对数据才算。
+          </p>
+        </div>
+      </div>
+
+      <div class="principles reveal d1">
+        <div class="principle">
+          <div class="n">01</div>
+          <div><h4>先跑通，再加固</h4><p>先交付可用闭环，再补可靠性、边界与体验，避免一开始陷进过度设计。</p></div>
+        </div>
+        <div class="principle">
+          <div class="n">02</div>
+          <div><h4>能解释，才算完成</h4><p>关键代码、运行环境、失败路径都能说清楚；不留下“只有 AI 看得懂”的黑盒。</p></div>
+        </div>
+        <div class="principle">
+          <div class="n">03</div>
+          <div><h4>合规与隐私是底线</h4><p>不破解验证码、不绕过访问控制、不滥用数据；客户数据保密，案例使用公开或脱敏数据。</p></div>
+        </div>
+        <div class="principle">
+          <div class="n">04</div>
+          <div><h4>交付要能长期运行</h4><p>自启、日志、重试、补采、原子写——个人工具也按能长期跑的标准做。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="eyebrow"><i></i>Start a project</p>
+      <h2>有个想法？<br>先聊 <em>10 分钟</em>。</h2>
+      <p>
+        需求不明确也没关系。我可以帮你把范围、验收标准和报价一起理清——
+        能做就报一个明确的价，不能做也会直接说。
+      </p>
+      <a class="contact-cta" href="https://github.com/gsyzuishuai666" target="_blank" rel="noopener">在 GitHub 找到我 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="contact-card reveal d1">
+      <div class="contact-row"><span>微信</span><b>__________</b></div>
+      <div class="contact-row"><span>邮箱</span><b>__________</b></div>
+      <div class="contact-row"><span>GitHub</span><a href="https://github.com/gsyzuishuai666" target="_blank" rel="noopener">gsyzuishuai666</a></div>
+      <div class="contact-row"><span>在线作品</span><a href="https://gsyzuishuai666.github.io/ppe-literature/" target="_blank" rel="noopener">PPE 文献平台</a></div>
+      <div class="contact-row"><span>合作方式</span><b>远程 · 按项目 / 按月</b></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 浪尖 gsy · 独立开发者作品集</div>
+    <div class="fine">
+      仅承接合法授权的数据采集与开发需求 · 不破解验证码、不绕过访问控制 · 案例数据均来自公开数据或已脱敏
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var onScroll=function(){
+    if(window.scrollY>12){nav.classList.add('scrolled');}else{nav.classList.remove('scrolled');}
+  };
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }else{
+    els.forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
+</body>
+</html>

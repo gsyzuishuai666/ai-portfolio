@@ -1,0 +1,7 @@
+# 仅发布网页与截图，内部汇报和生成脚本留在本地
+*.docx
+*.pdf
+_build_report.py
+README.md
+~$*
+_*.png

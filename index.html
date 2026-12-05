@@ -324,6 +324,39 @@ section{padding:96px 0}
 .eng-card .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .eng-card .chips span{font-size:10px;padding:2px 7px;border-radius:5px;background:rgba(255,255,255,.06);color:#a9bcc5;border:1px solid rgba(255,255,255,.08)}
 
+/* skills */
+.skills-block{padding-top:80px}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.skill-card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:22px 20px;transition:.25s;
+}
+.skill-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#c9d6d3}
+.skill-card .sk-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.skill-card .num{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--accent)}
+.skill-card .badge{
+  font-size:9.5px;color:var(--amber);background:var(--amber-soft);
+  border:1px solid #efd9b1;border-radius:20px;padding:2px 8px;
+}
+.skill-card h3{font-size:16px;letter-spacing:-.01em;margin-bottom:7px}
+.skill-card p{font-size:12.5px;color:var(--muted);line-height:1.72}
+.skill-card .tags{margin-top:14px}
+.skill-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.skill-cloud .tag{font-size:11px;padding:5px 10px;border-radius:8px;background:#fff}
+.cert-strip{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+  margin-top:20px;padding-top:18px;border-top:1px solid var(--line);
+}
+.cert-strip .cert-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  color:var(--muted-2);text-transform:uppercase;margin-right:4px;
+}
+.cert{
+  display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:#33414c;
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;
+}
+.cert::before{content:"✓";color:var(--accent);font-weight:700;font-size:10px}
+
 /* about */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .about-lead{font-size:19px;line-height:1.7;letter-spacing:-.01em;margin-bottom:18px}
@@ -405,6 +438,7 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(20,184,166,.5);outli
   .case.flip .case-media{order:0}
   .case-media{max-width:720px}
   .eng-grid{grid-template-columns:1fr;gap:12px}
+  .skill-grid{grid-template-columns:repeat(2,1fr)}
   .about-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
   .nav-links a:not(.nav-cta){display:none}
   .nav-links{margin-left:auto}
@@ -420,6 +454,8 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(20,184,166,.5);outli
   .stat{padding-right:10px}
   .services{grid-template-columns:1fr}
   .service p{min-height:0}
+  .skill-grid{grid-template-columns:1fr}
+  .skills-block{padding-top:56px}
   .sec-head{grid-template-columns:1fr;gap:8px;margin-bottom:30px}
   .kicker{padding-top:0}
   .kicker b{display:inline;font-size:14px;margin-right:8px}
@@ -774,6 +810,54 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(20,184,166,.5);outli
         <h4>下载与发布链路排障</h4>
         <p>GitHub Release 被限速时走代理前缀并用官方 SHA256 校验；代理是否可用用真实浏览器渲染判断，避免 curl 假阴性。</p>
         <div class="chips"><span>gh-proxy</span><span>SHA256</span><span>代理诊断</span></div>
+      </div>
+    </div>
+
+    <div class="skills-block">
+      <div class="sec-head reveal" style="margin-bottom:26px">
+        <div class="kicker"><b>+</b>Skills</div>
+        <div>
+          <h2 style="font-size:26px">专业技能</h2>
+          <p>简历中的技能与认证，落到可交付的能力上：数据、Web、Agent 与模型应用。</p>
+        </div>
+      </div>
+
+      <div class="skill-grid">
+        <article class="skill-card reveal">
+          <div class="sk-top"><span class="num">01 / DATA</span><span class="badge">核心</span></div>
+          <h3>数据采集与自动化</h3>
+          <p>Python 直连东方财富等公开接口；覆盖 1,031 个 A 股板块 × 18 项资金流指标，配合多源切换、清洗与计划任务每日无人值守运行。</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">requests</span><span class="tag">CSV</span><span class="tag">计划任务</span></div>
+        </article>
+
+        <article class="skill-card reveal d1">
+          <div class="sk-top"><span class="num">02 / WEB</span></div>
+          <h3>网站开发</h3>
+          <p>HTML / CSS / JavaScript 独立完成静态站、项目展示页与单文件工具；能在 GitHub Pages 上部署、更新和长期维护。</p>
+          <div class="tags"><span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">GitHub Pages</span><span class="tag">响应式</span></div>
+        </article>
+
+        <article class="skill-card reveal d2">
+          <div class="sk-top"><span class="num">03 / AGENT</span></div>
+          <h3>Agent 工作流</h3>
+          <p>用 Coze / WorkBuddy / IMA 搭建智能体，连接微信与知识库；覆盖 Prompt 工程、工具调用与多步工作流编排。</p>
+          <div class="tags"><span class="tag">Coze</span><span class="tag">WorkBuddy</span><span class="tag">IMA</span><span class="tag">Prompt 工程</span></div>
+        </article>
+
+        <article class="skill-card reveal d3">
+          <div class="sk-top"><span class="num">04 / MODEL</span><span class="badge">4 项认证</span></div>
+          <h3>模型应用</h3>
+          <p>系统学习 RAG 检索增强、智能体与微调，具备对应认证基础，可按场景选择模型与工具链。</p>
+          <div class="tags"><span class="tag">RAG</span><span class="tag">智能体</span><span class="tag">微调</span><span class="tag">知识库</span></div>
+        </article>
+      </div>
+
+      <div class="cert-strip">
+        <span class="cert-label">认证</span>
+        <span class="cert">科大讯飞 RAG 工程师</span>
+        <span class="cert">科大讯飞 智能体工程师</span>
+        <span class="cert">科大讯飞 微调工程师</span>
+        <span class="cert">阿里人工智能训练师</span>
       </div>
     </div>
   </div>
